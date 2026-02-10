@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: medicine_kit_db
+    environment:
+      POSTGRES_DB: medicine_kit
+      POSTGRES_USER: medicine_kit
+      POSTGRES_PASSWORD: medicine_kit
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_medicine_kit:/var/lib/postgresql/data
+
+volumes:
+  pgdata_medicine_kit:
